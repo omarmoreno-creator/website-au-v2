@@ -1,0 +1,146 @@
+/* App-wide layout helpers built on top of colors_and_type.css */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #fff; }
+body { font-family: 'Open Sans', sans-serif; color: #231f20; }
+img { max-width: 100%; display: block; }
+button { font-family: inherit; }
+
+.au-container { max-width: 1280px; margin: 0 auto; padding: 0 40px; }
+.au-section { padding: 90px 0; }
+.au-section-sm { padding: 60px 0; }
+
+.au-eyebrow { font-weight: 700; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #ea1c24; }
+.au-rule { height: 4px; width: 56px; background: #ea1c24; border: 0; margin: 14px 0 28px; }
+.au-rule-white { background: #fff; }
+
+.au-display { font-family: 'Oswald', sans-serif; font-weight: 700; text-transform: uppercase; line-height: 1.02; letter-spacing: -0.005em; }
+.au-h1 { font-family: 'Oswald', sans-serif; font-weight: 700; text-transform: uppercase; font-size: clamp(48px, 7vw, 96px); line-height: 0.96; letter-spacing: -0.005em; margin: 0; }
+.au-h2 { font-family: 'Oswald', sans-serif; font-weight: 700; text-transform: uppercase; font-size: 44px; line-height: 1.02; margin: 0; }
+.au-h3 { font-family: 'Oswald', sans-serif; font-weight: 700; text-transform: uppercase; font-size: 28px; line-height: 1.05; margin: 0; }
+.au-h4 { font-family: 'Oswald', sans-serif; font-weight: 700; text-transform: uppercase; font-size: 20px; line-height: 1.1; margin: 0; }
+
+.au-lede { font-size: 19px; line-height: 1.55; color: #5a5659; max-width: 64ch; }
+.au-body { font-size: 16px; line-height: 1.7; color: #231f20; }
+.au-meta { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #8a8a8a; font-weight: 700; }
+
+/* buttons */
+.au-btn { display: inline-flex; align-items: center; gap: 8px; font-family: 'Open Sans', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; padding: 14px 24px; border: 0; border-radius: 4px; cursor: pointer; transition: background 200ms cubic-bezier(.2,.7,.2,1), color 200ms, box-shadow 200ms, transform 200ms; text-decoration: none; }
+.au-btn-primary { background: #ea1c24; color: #fff; box-shadow: 0 10px 28px rgba(234,28,36,.28); }
+.au-btn-primary:hover { background: #b8141a; text-decoration: none; }
+.au-btn-ghost { background: transparent; color: #fff; border: 2px solid #fff; padding: 12px 22px; }
+.au-btn-ghost:hover { background: #fff; color: #231f20; text-decoration: none; }
+.au-btn-dark { background: #231f20; color: #fff; }
+.au-btn-dark:hover { background: #000; text-decoration: none; }
+.au-btn-outline { background: transparent; color: #231f20; border: 2px solid #231f20; padding: 12px 22px; }
+.au-btn-outline:hover { background: #231f20; color: #fff; text-decoration: none; }
+
+/* link arrow */
+.au-link-arrow { font-weight: 700; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: #ea1c24; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+.au-link-arrow:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* card */
+.au-card { background: #fff; border: 1px solid #ececec; border-radius: 4px; padding: 26px; transition: transform 200ms cubic-bezier(.2,.7,.2,1), box-shadow 200ms; }
+.au-card:hover { transform: translateY(-3px); box-shadow: 0 18px 40px rgba(35,31,32,.12); }
+
+/* logo wall — Where our students go to work */
+.au-logo-wall {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  margin-top: 32px;
+  border-top: 1px solid #ececec;
+  border-left: 1px solid #ececec;
+}
+.au-logo-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 120px;
+  padding: 24px 28px;
+  border-right: 1px solid #ececec;
+  border-bottom: 1px solid #ececec;
+  filter: grayscale(1);
+  opacity: 0.72;
+  transition: filter 200ms, opacity 200ms, transform 200ms;
+  background: #fff;
+}
+.au-logo-cell:hover { filter: grayscale(0); opacity: 1; transform: scale(1.04); }
+@media (max-width: 920px) { .au-logo-wall { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 600px) { .au-logo-wall { grid-template-columns: repeat(2, 1fr); } }
+
+/* grids */
+.au-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+.au-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.au-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+
+/* page hero */
+.au-page-hero { padding: 80px 0 60px; background: #f5f5f5; border-bottom: 1px solid #ececec; }
+.au-page-hero-dark { background: #231f20; color: #fff; padding: 100px 0 80px; }
+.au-page-hero-dark .au-h1, .au-page-hero-dark .au-lede { color: #fff; }
+.au-page-hero-dark .au-lede { color: #d9d9d9; }
+
+/* breadcrumbs */
+.au-crumbs { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #8a8a8a; font-weight: 700; margin-bottom: 18px; }
+.au-crumbs a { color: #8a8a8a; text-decoration: none; }
+.au-crumbs a:hover { color: #ea1c24; }
+.au-crumbs span.sep { margin: 0 10px; color: #d9d9d9; }
+
+/* red interstitial */
+.au-red-banner { background: #ea1c24; color: #fff; padding: 90px 0; }
+.au-red-banner .au-h2 { color: #fff; }
+
+/* dark interstitial */
+.au-dark-banner { background: #231f20; color: #fff; padding: 90px 0; }
+.au-dark-banner .au-h2 { color: #fff; }
+
+/* photo placeholders — geometric blocks per brand */
+.au-photo {
+  position: relative; overflow: hidden; border-radius: 2px;
+  background: #231f20;
+}
+.au-photo-real { background-repeat: no-repeat; }
+.au-photo-real .au-photo-tint { position: absolute; inset: 0; pointer-events: none; }
+.au-photo-bw { filter: grayscale(1) contrast(1.05); }
+.au-photo .au-photo-label {
+  position: absolute; left: 14px; bottom: 14px;
+  font-family: 'Oswald', sans-serif; font-weight: 700; text-transform: uppercase;
+  color: #fff; font-size: 14px; letter-spacing: .04em;
+  text-shadow: 0 1px 4px rgba(0,0,0,.5);
+}
+
+/* Stat block */
+.au-stat-num { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 64px; line-height: 1; color: #ea1c24; }
+.au-stat-label { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #5a5659; font-weight: 700; margin-top: 8px; }
+
+/* school accent helper — set --accent inline */
+.au-accent { color: var(--accent, #ea1c24); }
+.au-accent-bg { background: var(--accent, #ea1c24); }
+.au-accent-border-top { border-top: 4px solid var(--accent, #ea1c24); }
+
+/* tags / pills */
+.au-tag { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px; background: #f5f5f5; color: #231f20; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.au-tag-red { background: #ea1c24; color: #fff; }
+.au-tag-outline { background: transparent; border: 1px solid #d9d9d9; }
+
+/* form field reused */
+.au-input { font-family: 'Open Sans', sans-serif; font-size: 14px; padding: 11px 12px; border: 1px solid #d9d9d9; border-radius: 4px; outline: none; background: #fff; color: #231f20; width: 100%; }
+.au-input:focus { border-color: #ea1c24; box-shadow: 0 0 0 3px rgba(234,28,36,.12); }
+.au-label { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #5a5659; display: block; margin-bottom: 6px; }
+
+/* divider */
+.au-divider { border: 0; border-top: 1px solid #ececec; margin: 0; }
+
+/* anchor reset within sections */
+a { color: inherit; }
+
+/* responsive */
+@media (max-width: 980px) {
+  .au-grid-3, .au-grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .au-h1 { font-size: 56px; }
+  .au-h2 { font-size: 36px; }
+  .au-section { padding: 60px 0; }
+}
+@media (max-width: 640px) {
+  .au-grid-2, .au-grid-3, .au-grid-4 { grid-template-columns: 1fr; }
+  .au-container { padding: 0 24px; }
+}

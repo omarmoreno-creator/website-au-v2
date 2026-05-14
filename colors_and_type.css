@@ -1,0 +1,246 @@
+/* ==========================================================================
+   Atlantis University — Colors & Type
+   Source of truth: ATLANTIS-TOOLKIT-2021.pdf (Graphic Guidelines)
+   ========================================================================== */
+
+/* --- Fonts -----------------------------------------------------------------
+   Official typography (self-hosted variable fonts in /fonts):
+     Oswald       — primary (titles + subtitles + body for print/brand)
+     Open Sans    — secondary (exclusive substitute for web)
+   -------------------------------------------------------------------------- */
+@font-face {
+  font-family: 'Oswald';
+  src: url('fonts/Oswald-VariableFont_wght.ttf') format('truetype-variations'),
+       url('fonts/Oswald-VariableFont_wght.ttf') format('truetype');
+  font-weight: 200 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Open Sans';
+  src: url('fonts/OpenSans-VariableFont_wdth_wght.ttf') format('truetype-variations'),
+       url('fonts/OpenSans-VariableFont_wdth_wght.ttf') format('truetype');
+  font-weight: 300 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Open Sans';
+  src: url('fonts/OpenSans-Italic-VariableFont_wdth_wght.ttf') format('truetype-variations'),
+       url('fonts/OpenSans-Italic-VariableFont_wdth_wght.ttf') format('truetype');
+  font-weight: 300 800;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  /* ===== BRAND COLOR — Primary ===== */
+  --au-red:           #ea1c24;   /* Atlantis Red — core brand */
+  --au-red-dark:      #b8141a;   /* darker red used in the "A" mark fold */
+  --au-black-pure:    #000000;
+  --au-black:         #231f20;   /* near-black, official neutral */
+  --au-white:         #ffffff;
+  --au-gray-50:       #f5f5f5;   /* official surface neutral */
+
+  /* ===== BRAND COLOR — School / Vertical accents (web only) ===== */
+  --au-blue:          #00abe9;   /* Business */
+  --au-green:         #30a049;   /* Health */
+  --au-orange:        #ea7924;   /* Engineering */
+  --au-yellow:        #fcb62b;   /* Education */
+  --au-purple:        #702e84;   /* Language Institute */
+  /* Computer Science shares the brand red */
+
+  /* ===== Derived neutrals (bridge tokens, kept close to #231f20 / #f5f5f5) */
+  --au-gray-100:      #ececec;
+  --au-gray-200:      #d9d9d9;
+  --au-gray-300:      #bfbfbf;
+  --au-gray-400:      #8a8a8a;
+  --au-gray-500:      #5a5659;
+  --au-gray-600:      #3d3a3b;
+  --au-gray-700:      #2a2728;
+  --au-gray-800:      #231f20;
+
+  /* ===== Semantic surfaces ===== */
+  --bg-page:          var(--au-white);
+  --bg-subtle:        var(--au-gray-50);
+  --bg-inverse:       var(--au-black);
+  --bg-brand:         var(--au-red);
+
+  /* ===== Semantic foreground ===== */
+  --fg-1:             var(--au-black);        /* primary text */
+  --fg-2:             var(--au-gray-500);     /* secondary text */
+  --fg-3:             var(--au-gray-400);     /* tertiary / meta */
+  --fg-on-brand:      var(--au-white);
+  --fg-on-inverse:    var(--au-white);
+  --fg-brand:         var(--au-red);
+
+  /* ===== Semantic borders ===== */
+  --border-subtle:    var(--au-gray-100);
+  --border-default:   var(--au-gray-200);
+  --border-strong:    var(--au-black);
+
+  /* ===== Status (derived from school palette) ===== */
+  --status-success:   var(--au-green);
+  --status-info:      var(--au-blue);
+  --status-warning:   var(--au-yellow);
+  --status-danger:    var(--au-red);
+
+  /* ==========================================================================
+     Typography
+     ========================================================================== */
+  --font-display:     'Oswald', 'Arial Narrow', 'Helvetica Neue Condensed', sans-serif;
+  --font-body:        'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --font-mono:        ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Type scale — display (Oswald, condensed, UPPERCASE by default) */
+  --fs-display-xl:    clamp(3rem, 6vw, 5.5rem);    /* hero */
+  --fs-display-lg:    clamp(2.25rem, 4.5vw, 4rem); /* section hero */
+  --fs-display-md:    2.5rem;                     /* h1 */
+  --fs-display-sm:    2rem;                       /* h2 */
+  --fs-display-xs:    1.5rem;                     /* h3 */
+  --fs-eyebrow:       0.75rem;                    /* eyebrow labels */
+
+  /* Type scale — body (Open Sans) */
+  --fs-body-lg:       1.125rem;
+  --fs-body:          1rem;
+  --fs-body-sm:       0.875rem;
+  --fs-body-xs:       0.75rem;
+
+  /* Line heights */
+  --lh-tight:         1.05;
+  --lh-snug:          1.2;
+  --lh-normal:        1.5;
+  --lh-loose:         1.7;
+
+  /* Letter-spacing */
+  --ls-tight:         -0.01em;
+  --ls-normal:        0;
+  --ls-wide:          0.04em;
+  --ls-wider:         0.08em;   /* used on eyebrows / all-caps labels */
+
+  /* Weights */
+  --fw-regular:       400;
+  --fw-medium:        500;
+  --fw-semibold:      600;
+  --fw-bold:          700;
+
+  /* ==========================================================================
+     Spacing / radii / shadows / motion
+     ========================================================================== */
+  --space-0:  0;
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  24px;
+  --space-6:  32px;
+  --space-7:  48px;
+  --space-8:  64px;
+  --space-9:  96px;
+  --space-10: 128px;
+
+  --radius-none:   0;
+  --radius-sm:     2px;
+  --radius-md:     4px;   /* default — cards, buttons */
+  --radius-lg:     8px;
+  --radius-pill:   999px;
+
+  /* Shadows — intentionally sparse. The toolkit leans flat / print-feel. */
+  --shadow-sm:   0 1px 2px rgba(35,31,32,.06);
+  --shadow-md:   0 6px 18px rgba(35,31,32,.10);
+  --shadow-lg:   0 18px 40px rgba(35,31,32,.14);
+  --shadow-red:  0 10px 28px rgba(234,28,36,.28);
+
+  /* Motion — calm, editorial. No bounces. */
+  --ease-standard: cubic-bezier(.2, .7, .2, 1);
+  --ease-out:      cubic-bezier(.22, 1, .36, 1);
+  --dur-fast:      120ms;
+  --dur-med:       200ms;
+  --dur-slow:      320ms;
+
+  /* Layout */
+  --max-content:   1200px;
+  --max-prose:     68ch;
+}
+
+/* ==========================================================================
+   Semantic element styles
+   ========================================================================== */
+html { color: var(--fg-1); background: var(--bg-page); }
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-normal);
+  color: var(--fg-1);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Display / headings — Oswald, uppercase, condensed rhythm */
+.au-display,
+h1, h2, h3, .au-h1, .au-h2, .au-h3 {
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-normal);
+  text-transform: uppercase;
+  color: var(--fg-1);
+  margin: 0;
+  text-wrap: balance;
+}
+
+h1, .au-h1 { font-size: var(--fs-display-md); }
+h2, .au-h2 { font-size: var(--fs-display-sm); }
+h3, .au-h3 { font-size: var(--fs-display-xs); }
+
+.au-hero-xl { font-family: var(--font-display); font-weight: 700; text-transform: uppercase; font-size: var(--fs-display-xl); line-height: var(--lh-tight); }
+.au-hero-lg { font-family: var(--font-display); font-weight: 700; text-transform: uppercase; font-size: var(--fs-display-lg); line-height: var(--lh-tight); }
+
+/* Eyebrows and tags — Open Sans, uppercase, wide tracking */
+.au-eyebrow {
+  font-family: var(--font-body);
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-eyebrow);
+  text-transform: uppercase;
+  letter-spacing: var(--ls-wider);
+  color: var(--fg-brand);
+}
+
+/* Body */
+p, .au-p {
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-loose);
+  color: var(--fg-1);
+  max-width: var(--max-prose);
+  margin: 0 0 var(--space-4) 0;
+  text-wrap: pretty;
+}
+
+.au-lede {
+  font-family: var(--font-body);
+  font-size: var(--fs-body-lg);
+  line-height: var(--lh-normal);
+  color: var(--fg-2);
+  font-weight: var(--fw-regular);
+}
+
+.au-small { font-size: var(--fs-body-sm); color: var(--fg-2); }
+.au-meta  { font-size: var(--fs-body-xs); color: var(--fg-3); letter-spacing: var(--ls-wide); text-transform: uppercase; }
+
+a { color: var(--fg-brand); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+code, kbd, pre { font-family: var(--font-mono); font-size: 0.925em; }
+
+/* Horizontal rule — red bar motif from the toolkit */
+.au-rule {
+  height: 4px;
+  width: 56px;
+  background: var(--au-red);
+  border: 0;
+  margin: var(--space-4) 0 var(--space-5);
+}
